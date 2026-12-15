@@ -1,0 +1,11 @@
+# Versions validated in the standalone Qwen evaluation environment.
+# Inference is provided by the Ollama server; no PyTorch/Transformers needed.
+tokenizers==0.22.2
+huggingface_hub==0.36.2
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+PyYAML==6.0.2
+pyyaml-include==1.3.2
+tqdm==4.66.5
+ujson==5.10.0

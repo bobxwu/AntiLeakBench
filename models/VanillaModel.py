@@ -16,16 +16,25 @@ def create_llm(args):
     if backend == "ollama":
         from LLMs.OllamaLLM import OllamaLLM
 
-        return OllamaLLM(args)
+        return attach_resume(OllamaLLM(args))
     if backend == "ollama-chat":
         from LLMs.OllamaChatLLM import OllamaChatLLM
 
-        return OllamaChatLLM(args)
+        return attach_resume(OllamaChatLLM(args))
     if backend == "huggingface":
         from LLMs.LLM import LLM
 
         return LLM(args)
     raise ValueError(f"Unsupported inference backend: {backend}")
+
+
+def attach_resume(model):
+    """Keep the normal inference path unchanged unless resume is requested."""
+    if os.environ.get("ANTILEAKBENCH_OLLAMA_RESUME") == "1":
+        from LLMs.ollama_resume import ResumeLLM
+
+        return ResumeLLM(model, os.environ["ANTILEAKBENCH_OLLAMA_RUN_DIR"])
+    return model
 
 
 class VanillaModel:

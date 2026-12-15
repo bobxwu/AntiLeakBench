@@ -176,6 +176,7 @@ class BackendTests(unittest.TestCase):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()
+            (root / run_ollama.DATASET).write_text("[{}]", encoding="utf-8")
             with patch.object(run_ollama, 'ROOT', root), patch.object(sys, 'argv', ['run_ollama.py']), patch.object(
                 run_ollama.subprocess, 'run', return_value=SimpleNamespace(returncode=0)
             ) as call:

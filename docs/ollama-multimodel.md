@@ -12,8 +12,8 @@ Llama 2 inference implementation remain unchanged.
 | `qwen3:8b` | qwen3 | Native chat, Go template | 40960 |
 | `qwen3.8:27b` | qwen35 | Native chat, renderer/parser | 262144 |
 
-The selected local variants use Q4_K_M quantization. The Qwen profiles are
-implementation candidates pending real-model validation. Unsupported installed
+The selected local variants use Q4_K_M quantization. Both Qwen profiles passed three-sample real-model smoke tests on Windows.
+Full benchmark validation is still pending. Unsupported installed
 tags are listed but are not accepted for execution. A new model family requires
 an explicit profile and validation of its tokenizer, rendering and capabilities.
 
@@ -70,16 +70,16 @@ score comparisons.
 
 Each run has a distinct output directory. `run_manifest.json` records input and
 configuration hashes, selected profile, Python version and smoke/full mode.
-Backend metadata and per-sample journals remain separate. Automatic resume is
-not yet implemented.
+Backend metadata and per-sample journals remain separate. See
+[environment selection and resume](ollama-resume.md) for controlled continuation.
 
 ## Validation
 
 Run `python -m unittest discover -s tests -v`. Offline tests cover profile
 selection, pinned-tokenizer loading with mocks, truncation, explicit non-thinking
 requests, model-specific options, failure handling and isolated smoke subsets.
-Actual Qwen tokenizer loading, native chat inference and full benchmark execution
-remain to be tested. The installed model sizes reported by the target system are
+Actual tokenizer loading and three-sample native chat inference succeeded for
+both Qwen profiles. Full benchmark execution remains to be tested. The installed model sizes reported by the target system are
 5.2 GB (8B) and 17 GB (27B). Runtime memory requirements and device placement
 are not established by file size alone. Evaluate the 8B model first, then the
 27B model, sequentially. There is no need to download already installed weights.
