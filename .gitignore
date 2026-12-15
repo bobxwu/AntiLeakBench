@@ -2,3 +2,10 @@
 __pycache__
 data/*
 output/*
+
+# Local evaluation environments and artifacts
+.venv*/
+.vs/
+output_ollama/
+*.bak
+.env

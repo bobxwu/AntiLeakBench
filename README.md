@@ -58,6 +58,13 @@ We provide a shell script to evaluate LLMs. For example,
     ./scripts/run.sh ./releases/en_20220101_20230101/singlehop-gold.json ./configs/llama-2-7b-chat.yaml
 
 
+## Optional local Ollama evaluation
+
+For the released Llama 2 7B Chat Single-Hop Gold example, see
+[local evaluation with Ollama](docs/ollama.md). This optional backend
+uses the same benchmark prompts and metrics, but quantized results are
+not an exact reproduction of the published experiment.
+
 ## Contact
 - We welcome your contributions to this project. Please feel free to submit pull requests.
 - If you encounter any issues, please either directly contact **Xiaobao Wu (xiaobao002@e.ntu.edu.sg)** or leave an issue in the GitHub repo.
