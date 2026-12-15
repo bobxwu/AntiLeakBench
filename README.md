@@ -58,6 +58,19 @@ We provide a shell script to evaluate LLMs. For example,
     ./scripts/run.sh ./releases/en_20220101_20230101/singlehop-gold.json ./configs/llama-2-7b-chat.yaml
 
 
+## Optional local Ollama evaluation
+
+The optional Ollama backend supports the released Single-Hop Gold QA
+example with Llama 2 7B Chat and two Qwen profiles. The original Hugging Face
+entry point remains the default. Quantized local evaluations use the original
+benchmark prompts and metrics but are not exact reproductions of the
+published experiment.
+
+- [Llama 2 setup and local evaluation](docs/ollama.md)
+- [Qwen profiles and released dataset selection](docs/ollama-multimodel.md)
+- [Python environment selection and resume](docs/ollama-resume.md)
+- [Recorded validation results and limitations](docs/experimental_results.md)
+
 ## Contact
 - We welcome your contributions to this project. Please feel free to submit pull requests.
 - If you encounter any issues, please either directly contact **Xiaobao Wu (xiaobao002@e.ntu.edu.sg)** or leave an issue in the GitHub repo.

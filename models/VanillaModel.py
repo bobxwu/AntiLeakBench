@@ -1,11 +1,40 @@
+import os
+from typing import List
+
 from tqdm import tqdm
-from LLMs.LLM import LLM
+
 from utils.logger import get_logger
 from utils.model_utils import chunks
 
-from typing import List
-
 logger = get_logger()
+
+
+def create_llm(args):
+    """Select an inference backend without loading the other backend's dependencies."""
+    # Keep Hugging Face as the default for the original entry point.
+    backend = os.environ.get("ANTILEAKBENCH_BACKEND", "huggingface")
+    if backend == "ollama":
+        from LLMs.OllamaLLM import OllamaLLM
+
+        return attach_resume(OllamaLLM(args))
+    if backend == "ollama-chat":
+        from LLMs.OllamaChatLLM import OllamaChatLLM
+
+        return attach_resume(OllamaChatLLM(args))
+    if backend == "huggingface":
+        from LLMs.LLM import LLM
+
+        return LLM(args)
+    raise ValueError(f"Unsupported inference backend: {backend}")
+
+
+def attach_resume(model):
+    """Keep the normal inference path unchanged unless resume is requested."""
+    if os.environ.get("ANTILEAKBENCH_OLLAMA_RESUME") == "1":
+        from LLMs.ollama_resume import ResumeLLM
+
+        return ResumeLLM(model, os.environ["ANTILEAKBENCH_OLLAMA_RUN_DIR"])
+    return model
 
 
 class VanillaModel:
@@ -25,7 +54,7 @@ class VanillaModel:
         self.model_name = args.llm_params.model_name
         self.batch_size = args.batch_size
 
-        self.model = LLM(args)
+        self.model = create_llm(args)
 
     def get_prompts(
         self,
