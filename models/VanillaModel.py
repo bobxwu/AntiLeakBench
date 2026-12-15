@@ -17,6 +17,10 @@ def create_llm(args):
         from LLMs.OllamaLLM import OllamaLLM
 
         return OllamaLLM(args)
+    if backend == "ollama-chat":
+        from LLMs.OllamaChatLLM import OllamaChatLLM
+
+        return OllamaChatLLM(args)
     if backend == "huggingface":
         from LLMs.LLM import LLM
 

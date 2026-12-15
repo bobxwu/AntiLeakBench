@@ -43,9 +43,9 @@ for its child process. There is no automatic model substitution.
 The Q4_K_M weights, tokenizer reconstruction, generation engine and stop
 behavior can differ from the original Hugging Face/BF16 setup. Treat results
 as an alternative backend evaluation, not exact numerical reproduction.
-Support for additional model families, including Qwen, is not implemented in
-this candidate. Other datasets and task formats have not been validated
-end-to-end. The original Hugging Face runtime still requires its own setup.
+For the separate native-chat Qwen profiles, model discovery, and released
+dataset selection, see [multi-model evaluation](ollama-multimodel.md).
+The new profiles and other task formats require separate validation. The original Hugging Face runtime still requires its own setup.
 
 ## Tests
 
