@@ -13,16 +13,21 @@ entry point and its requirements are unchanged.
   verifies the public Llama vocabulary before use. It does not retrieve the
   original model weights or require Hugging Face authentication.
 
-For a standalone installation, create an isolated Python environment and install
-`requirements-ollama.txt`. These requirements are a proposed compatible set,
-not a verified lockfile for every platform. The recorded experiment used an
-existing Windows evaluation environment. If reproducing that run, use that same
-environment rather than changing packages.
+Use 64-bit Python 3.12. To create a new project-local Python environment,
+explicitly run the setup command below; skip setup if you already have a
+compatible environment. The requirements are a proposed compatible set,
+not a cross-platform lockfile. The recorded Llama runs used an existing Windows
+environment; fresh standalone Llama setup has not been validated end to end.
 
 ```powershell
+python run_ollama.py --setup-env
 ollama pull llama2:7b-chat-q4_K_M
 python run_ollama.py
 ```
+
+For an existing environment outside the checkout, see
+[environment selection and resume](ollama-resume.md). Run commands from the
+repository root. Model installation and starting Ollama are separate steps.
 
 Start Ollama separately if needed. No arguments or changes to configuration
 files are required for the documented example. The launcher passes the
@@ -38,14 +43,17 @@ for its child process. There is no automatic model substitution.
 - The original prompt templates and evaluation metrics are used unchanged.
 - Each run has an independent directory under `output_ollama/`, including the
   upstream results, backend metadata and a diagnostic sample journal.
-- The journal is not automatically resumed and is not a completed benchmark.
+- A partial journal is not a completed benchmark. Resume is explicit; see
+  [environment selection and resume](ollama-resume.md).
 
 The Q4_K_M weights, tokenizer reconstruction, generation engine and stop
 behavior can differ from the original Hugging Face/BF16 setup. Treat results
 as an alternative backend evaluation, not exact numerical reproduction.
 For the separate native-chat Qwen profiles, model discovery, and released
 dataset selection, see [multi-model evaluation](ollama-multimodel.md).
-The new profiles and other task formats require separate validation. The original Hugging Face runtime still requires its own setup.
+Both Qwen profiles have also completed the same released QA split. See
+[validation results](experimental_results.md). Other task formats and the
+original Hugging Face runtime require separate validation and setup.
 
 ## Tests
 

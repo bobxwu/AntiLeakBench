@@ -84,6 +84,14 @@ python -m unittest discover -s tests -v
 
 The added tests cover a mock adapter, checkpoint ordering, corrupt and partial
 records, model/provenance mismatch, prompt mismatch, launcher restoration of
-selection, and environment compatibility. Real Windows interruption/restart
-behavior, full Qwen evaluations, and fresh setup remain to be tested before
-publication. No model or dataset substitution is performed automatically.
+selection, and environment compatibility. All 51 offline tests passed in both
+of the contributor's existing Windows evaluation environments.
+
+A real Windows Qwen3 8B smoke run was interrupted after 12 of 30 samples.
+The resumed run preserved all 12 previous journal records without changes,
+completed the remaining 18 records, and exited with code 0. Both Qwen profiles
+also completed full 1,090-sample Single-Hop Gold QA evaluations.
+See [validation results](experimental_results.md). Fresh environment setup,
+recovery during a full-size benchmark, other platforms, and the original
+Hugging Face end-to-end path remain unvalidated by this evidence.
+No model or dataset substitution is performed automatically.
